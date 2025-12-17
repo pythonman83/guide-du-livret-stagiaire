@@ -1,0 +1,1802 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guide du Livret Stagiaire - Formation DWWM 2025</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #f857a6 0%, #ff5858 100%);
+            --secondary-gradient: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            --info-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --warning-gradient: linear-gradient(135deg, #f5af19 0%, #f12711 100%);
+            --dark-bg: #0a0a14;
+            --card-bg: #141428;
+            --accent-color: #f857a6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--dark-bg);
+            color: #e8e8e8;
+            line-height: 1.7;
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(20, 20, 40, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.4rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-link {
+            color: #e8e8e8 !important;
+            font-weight: 500;
+            margin: 0 0.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: #f857a6 !important;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 50%;
+            background: var(--primary-gradient);
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+            left: 0;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: var(--primary-gradient);
+            padding: 6rem 0 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Cards */
+        .content-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .content-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            border-color: rgba(248, 87, 166, 0.3);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary-gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        /* Alert Boxes */
+        .alert-custom {
+            border-radius: 15px;
+            border: none;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .alert-info-custom {
+            background: rgba(102, 126, 234, 0.15);
+            border-left: 4px solid #667eea;
+        }
+
+        .alert-warning-custom {
+            background: rgba(255, 193, 7, 0.15);
+            border-left: 4px solid #ffc107;
+        }
+
+        .alert-success-custom {
+            background: rgba(56, 239, 125, 0.15);
+            border-left: 4px solid #38ef7d;
+        }
+
+        .alert-danger-custom {
+            background: rgba(248, 87, 166, 0.15);
+            border-left: 4px solid #f857a6;
+        }
+
+        .alert-purple-custom {
+            background: rgba(118, 75, 162, 0.15);
+            border-left: 4px solid #764ba2;
+        }
+
+        /* Section Cards */
+        .livret-section {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid;
+            transition: all 0.3s ease;
+        }
+
+        .livret-section:hover {
+            background: rgba(255, 255, 255, 0.06);
+            transform: translateX(5px);
+        }
+
+        .livret-section.pink { border-color: #f857a6; }
+        .livret-section.green { border-color: #38ef7d; }
+        .livret-section.blue { border-color: #667eea; }
+        .livret-section.orange { border-color: #f5af19; }
+        .livret-section.purple { border-color: #764ba2; }
+
+        .livret-section-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .livret-section-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        .livret-section.pink .livret-section-icon { background: rgba(248, 87, 166, 0.2); color: #f857a6; }
+        .livret-section.green .livret-section-icon { background: rgba(56, 239, 125, 0.2); color: #38ef7d; }
+        .livret-section.blue .livret-section-icon { background: rgba(102, 126, 234, 0.2); color: #667eea; }
+        .livret-section.orange .livret-section-icon { background: rgba(245, 175, 25, 0.2); color: #f5af19; }
+        .livret-section.purple .livret-section-icon { background: rgba(118, 75, 162, 0.2); color: #764ba2; }
+
+        /* Stat Cards */
+        .stat-card {
+            background: var(--primary-gradient);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: scale(1.05);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 3rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--primary-gradient);
+            border-radius: 3px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            border-left: 3px solid #f857a6;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.55rem;
+            top: 1.8rem;
+            width: 16px;
+            height: 16px;
+            background: var(--primary-gradient);
+            border-radius: 50%;
+            border: 3px solid var(--dark-bg);
+        }
+
+        .timeline-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #f857a6;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Rights and Duties */
+        .rights-duties-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            padding: 1.5rem;
+            height: 100%;
+        }
+
+        .rights-duties-card.rights {
+            border-top: 4px solid #38ef7d;
+        }
+
+        .rights-duties-card.duties {
+            border-top: 4px solid #f5af19;
+        }
+
+        .rights-duties-title {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .rights-duties-card.rights .rights-duties-title {
+            color: #38ef7d;
+        }
+
+        .rights-duties-card.duties .rights-duties-title {
+            color: #f5af19;
+        }
+
+        .rights-duties-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            padding: 0.8rem;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 10px;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .rights-duties-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .rights-duties-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 0.8rem;
+        }
+
+        .rights-duties-card.rights .rights-duties-icon {
+            background: rgba(56, 239, 125, 0.2);
+            color: #38ef7d;
+        }
+
+        .rights-duties-card.duties .rights-duties-icon {
+            background: rgba(245, 175, 25, 0.2);
+            color: #f5af19;
+        }
+
+        /* Accordion */
+        .accordion-custom .accordion-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px !important;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+
+        .accordion-custom .accordion-button {
+            background: transparent;
+            color: #e8e8e8;
+            font-weight: 600;
+            padding: 1.2rem 1.5rem;
+        }
+
+        .accordion-custom .accordion-button:not(.collapsed) {
+            background: rgba(248, 87, 166, 0.2);
+            color: #f857a6;
+        }
+
+        .accordion-custom .accordion-button::after {
+            filter: brightness(0) invert(1);
+        }
+
+        .accordion-custom .accordion-body {
+            background: rgba(0, 0, 0, 0.2);
+            color: #e8e8e8;
+        }
+
+        /* Contact Card */
+        .contact-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .contact-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            transform: translateY(-5px);
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-gradient);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin: 0 auto 1rem;
+        }
+
+        .contact-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #f857a6;
+        }
+
+        /* Checklist */
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 10px;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .checklist-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .checklist-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--secondary-gradient);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* Progress Section */
+        .progress-custom {
+            height: 10px;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-bar-custom {
+            background: var(--primary-gradient);
+            border-radius: 5px;
+        }
+
+        /* Table */
+        .table-custom {
+            background: transparent;
+            color: #e8e8e8;
+        }
+
+        .table-custom thead th {
+            background: rgba(248, 87, 166, 0.2);
+            border-color: rgba(255, 255, 255, 0.1);
+            color: #f857a6;
+            font-weight: 600;
+        }
+
+        .table-custom td {
+            border-color: rgba(255, 255, 255, 0.05);
+            vertical-align: middle;
+        }
+
+        .table-custom tbody tr:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        /* Badge */
+        .badge-custom {
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--card-bg);
+            padding: 3rem 0;
+            margin-top: 4rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-gradient);
+            border-radius: 5px;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(248, 87, 166, 0.4);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            color: white;
+        }
+
+        /* Info Box */
+        .info-box {
+            background: linear-gradient(135deg, rgba(248, 87, 166, 0.1) 0%, rgba(255, 88, 88, 0.1) 100%);
+            border-radius: 15px;
+            padding: 1.5rem;
+            border: 1px solid rgba(248, 87, 166, 0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .timeline {
+                padding-left: 2rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+            
+            .navbar, .back-to-top, .footer {
+                display: none;
+            }
+            
+            .content-card {
+                background: white;
+                border: 1px solid #ddd;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="bi bi-book me-2"></i>Livret Stagiaire DWWM</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#introduction">Introduction</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contenu">Contenu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#droits">Droits & Devoirs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#reglement">Règlement</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#evaluation">Évaluation</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contacts">Contacts</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#checklist">Checklist</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content text-center text-white">
+                <span class="hero-badge"><i class="bi bi-mortarboard me-2"></i>Formation Professionnelle</span>
+                <h1 class="hero-title animate-fade-in">Guide du Livret Stagiaire</h1>
+                <p class="hero-subtitle animate-fade-in delay-1">
+                    Titre Professionnel Développeur Web et Web Mobile (DWWM) - Niveau 5
+                </p>
+                <div class="row justify-content-center mt-4 animate-fade-in delay-2">
+                    <div class="col-6 col-md-3 mb-3">
+                        <div class="stat-card">
+                            <div class="stat-number"><i class="bi bi-book"></i></div>
+                            <div class="stat-label">Document de référence</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3 mb-3">
+                        <div class="stat-card" style="background: var(--secondary-gradient);">
+                            <div class="stat-number"><i class="bi bi-shield-check"></i></div>
+                            <div class="stat-label">Vos droits protégés</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3 mb-3">
+                        <div class="stat-card" style="background: var(--info-gradient);">
+                            <div class="stat-number"><i class="bi bi-info-circle"></i></div>
+                            <div class="stat-label">Informations pratiques</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3 mb-3">
+                        <div class="stat-card" style="background: var(--warning-gradient);">
+                            <div class="stat-number"><i class="bi bi-people"></i></div>
+                            <div class="stat-label">Contacts utiles</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container py-5">
+        
+        <!-- Introduction Section -->
+        <section id="introduction" class="mb-5 pt-4">
+            <div class="content-card">
+                <h2 class="section-title">
+                    <span class="section-icon"><i class="bi bi-info-circle"></i></span>
+                    Qu'est-ce que le Livret Stagiaire ?
+                </h2>
+                
+                <div class="row">
+                    <div class="col-lg-8">
+                        <p class="lead mb-4">
+                            Le <strong>Livret Stagiaire</strong> (ou Livret d'accueil) est un document essentiel qui vous est remis 
+                            au début de votre formation. <br> Il contient toutes les informations nécessaires pour bien comprendre 
+                            le fonctionnement de votre parcours et vos droits en tant que stagiaire de la formation professionnelle.
+                        </p>
+                        
+                        <div class="alert-custom alert-info-custom">
+                            <h5><i class="bi bi-lightbulb me-2"></i>Pourquoi est-il important ?</h5>
+                            <p class="mb-0">
+                                Ce document constitue votre <strong>référence tout au long de la formation</strong>. <br> 
+                                Il détaille vos droits, vos devoirs, le règlement intérieur, les modalités d'évaluation 
+                                et toutes les informations pratiques dont vous aurez besoin. <br>
+                                <strong>Conservez-le précieusement !</strong>
+                            </p>
+                        </div>
+
+                        <h4 class="mt-4 mb-3"><i class="bi bi-check-circle me-2" style="color: #f857a6;"></i>Ce que contient le Livret Stagiaire</h4>
+                        <ul class="list-unstyled">
+                            <li class="checklist-item">
+                                <span class="checklist-icon"><i class="bi bi-check text-white"></i></span>
+                                <span>Présentation du centre de formation et de l'équipe pédagogique</span>
+                            </li>
+                            <li class="checklist-item">
+                                <span class="checklist-icon"><i class="bi bi-check text-white"></i></span>
+                                <span>Programme détaillé de la formation DWWM</span>
+                            </li>
+                            <li class="checklist-item">
+                                <span class="checklist-icon"><i class="bi bi-check text-white"></i></span>
+                                <span>Règlement intérieur et règles de vie</span>
+                            </li>
+                            <li class="checklist-item">
+                                <span class="checklist-icon"><i class="bi bi-check text-white"></i></span>
+                                <span>Droits et devoirs du stagiaire</span>
+                            </li>
+                            <li class="checklist-item">
+                                <span class="checklist-icon"><i class="bi bi-check text-white"></i></span>
+                                <span>Modalités d'évaluation et de certification</span>
+                            </li>
+                            <li class="checklist-item">
+                                <span class="checklist-icon"><i class="bi bi-check text-white"></i></span>
+                                <span>Informations sur le statut et la rémunération</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="alert-custom alert-warning-custom">
+                            <h5><i class="bi bi-exclamation-triangle me-2"></i>À retenir</h5>
+                            <ul class="mb-0">
+                                <li>Remis en <strong>début de formation</strong></li>
+                                <li>À <strong>lire attentivement</strong></li>
+                                <li>Document à <strong>conserver</strong></li>
+                                <li>Signature du <strong>règlement intérieur</strong> obligatoire</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="alert-custom alert-success-custom mt-3">
+                            <h5><i class="bi bi-person-badge me-2"></i>Votre statut</h5>
+                            <p class="mb-0">
+                                En tant que stagiaire de la formation professionnelle, vous bénéficiez d'un 
+                                <strong>statut protégé</strong> par le Code du travail (articles L.6352-1 et suivants).
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contenu du Livret Section -->
+        <section id="contenu" class="mb-5 pt-4">
+            <div class="content-card">
+                <h2 class="section-title">
+                    <span class="section-icon"><i class="bi bi-journal-text"></i></span>
+                    Contenu détaillé du livret
+                </h2>
+
+                <p class="lead mb-4">
+                    Voici les différentes sections que vous trouverez dans votre livret stagiaire 
+                    et ce qu'elles contiennent.
+                </p>
+
+                <div class="row">
+                    <div class="col-lg-6">
+                        <!-- Section 1 -->
+                        <div class="livret-section pink">
+                            <div class="livret-section-header">
+                                <div class="livret-section-icon"><i class="bi bi-building"></i></div>
+                                <h4 class="mb-0">1. Présentation du centre</h4>
+                            </div>
+                            <ul class="mb-0">
+                                <li>Historique et valeurs du centre de formation</li>
+                                <li>Locaux et équipements disponibles</li>
+                                <li>Horaires d'ouverture</li>
+                                <li>Plan d'accès et moyens de transport</li>
+                                <li>Services annexes (restauration, parking...)</li>
+                            </ul>
+                        </div>
+
+                        <!-- Section 2 -->
+                        <div class="livret-section green">
+                            <div class="livret-section-header">
+                                <div class="livret-section-icon"><i class="bi bi-mortarboard"></i></div>
+                                <h4 class="mb-0">2. La formation DWWM</h4>
+                            </div>
+                            <ul class="mb-0">
+                                <li>Objectifs de la formation</li>
+                                <li>Programme pédagogique détaillé</li>
+                                <li>Durée totale et répartition des modules</li>
+                                <li>Compétences visées (CCP1 et CCP2)</li>
+                                <li>Certification RNCP37674</li>
+                            </ul>
+                        </div>
+
+                        <!-- Section 3 -->
+                        <div class="livret-section blue">
+                            <div class="livret-section-header">
+                                <div class="livret-section-icon"><i class="bi bi-people"></i></div>
+                                <h4 class="mb-0">3. L'équipe pédagogique</h4>
+                            </div>
+                            <ul class="mb-0">
+                                <li>Formateurs et leurs spécialités</li>
+                                <li>Responsable pédagogique</li>
+                                <li>Référent handicap</li>
+                                <li>Chargé d'insertion professionnelle</li>
+                                <li>Service administratif</li>
+                            </ul>
+                        </div>
+
+                        <!-- Section 4 -->
+                        <div class="livret-section orange">
+                            <div class="livret-section-header">
+                                <div class="livret-section-icon"><i class="bi bi-calendar-check"></i></div>
+                                <h4 class="mb-0">4. Organisation pratique</h4>
+                            </div>
+                            <ul class="mb-0">
+                                <li>Planning de la formation</li>
+                                <li>Horaires des cours</li>
+                                <li>Gestion des absences et retards</li>
+                                <li>Feuilles d'émargement</li>
+                                <li>Pauses et temps de repas</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <!-- Section 5 -->
+                        <div class="livret-section purple">
+                            <div class="livret-section-header">
+                                <div class="livret-section-icon"><i class="bi bi-briefcase"></i></div>
+                                <h4 class="mb-0">5. Stages en entreprise</h4>
+                            </div>
+                            <ul class="mb-0">
+                                <li>Durée et périodes de stage</li>
+                                <li>Objectifs du stage</li>
+                                <li>Convention de stage</li>
+                                <li>Suivi et évaluation en entreprise</li>
+                                <li>Recherche de stage (accompagnement)</li>
+                            </ul>
+                        </div>
+
+                        <!-- Section 6 -->
+                        <div class="livret-section pink">
+                            <div class="livret-section-header">
+                                <div class="livret-section-icon"><i class="bi bi-clipboard-check"></i></div>
+                                <h4 class="mb-0">6. Évaluation et certification</h4>
+                            </div>
+                            <ul class="mb-0">
+                                <li>Évaluations en Cours de Formation (ECF)</li>
+                                <li>Dossier Professionnel et Dossier Projet</li>
+                                <li>Modalités de l'examen final</li>
+                                <li>Composition du jury</li>
+                                <li>Conditions de validation</li>
+                            </ul>
+                        </div>
+
+                        <!-- Section 7 -->
+                        <div class="livret-section green">
+                            <div class="livret-section-header">
+                                <div class="livret-section-icon"><i class="bi bi-currency-euro"></i></div>
+                                <h4 class="mb-0">7. Statut et rémunération</h4>
+                            </div>
+                            <ul class="mb-0">
+                                <li>Statut de stagiaire de la formation professionnelle</li>
+                                <li>Rémunération (selon financeur)</li>
+                                <li>Protection sociale</li>
+                                <li>Frais de transport et de repas</li>
+                                <li>Attestation de formation</li>
+                            </ul>
+                        </div>
+
+                        <!-- Section 8 -->
+                        <div class="livret-section blue">
+                            <div class="livret-section-header">
+                                <div class="livret-section-icon"><i class="bi bi-universal-access"></i></div>
+                                <h4 class="mb-0">8. Accessibilité et handicap</h4>
+                            </div>
+                            <ul class="mb-0">
+                                <li>Politique d'accessibilité du centre</li>
+                                <li>Aménagements possibles</li>
+                                <li>Contact du référent handicap</li>
+                                <li>Partenaires mobilisables</li>
+                                <li>Aménagement des épreuves d'examen</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Droits et Devoirs Section -->
+        <section id="droits" class="mb-5 pt-4">
+            <div class="content-card">
+                <h2 class="section-title">
+                    <span class="section-icon"><i class="bi bi-balance-scale"></i></span>
+                    Droits et devoirs du stagiaire
+                </h2>
+
+                <p class="lead mb-4">
+                    En tant que stagiaire de la formation professionnelle, vous avez des <strong>droits</strong> 
+                    garantis par la loi, mais aussi des <strong>devoirs</strong> à respecter.
+                </p>
+
+                <div class="row">
+                    <!-- Droits -->
+                    <div class="col-lg-6 mb-4">
+                        <div class="rights-duties-card rights">
+                            <h4 class="rights-duties-title">
+                                <i class="bi bi-shield-check"></i>
+                                Vos droits
+                            </h4>
+                            
+                            <div class="rights-duties-item">
+                                <div class="rights-duties-icon"><i class="bi bi-check"></i></div>
+                                <div>
+                                    <strong>Droit à la formation</strong>
+                                    <p class="text-white small mb-0">Bénéficier d'une formation de qualité conforme au programme annoncé</p>
+                                </div>
+                            </div>
+                            
+                            <div class="rights-duties-item">
+                                <div class="rights-duties-icon"><i class="bi bi-check"></i></div>
+                                <div>
+                                    <strong>Droit à l'information</strong>
+                                    <p class="text-white small mb-0">Être informé sur le contenu, les objectifs et les modalités d'évaluation</p>
+                                </div>
+                            </div>
+                            
+                            <div class="rights-duties-item">
+                                <div class="rights-duties-icon"><i class="bi bi-check"></i></div>
+                                <div>
+                                    <strong>Protection sociale</strong>
+                                    <p class="text-white small mb-0">Couverture sociale en cas d'accident du travail ou de maladie</p>
+                                </div>
+                            </div>
+                            
+                            <div class="rights-duties-item">
+                                <div class="rights-duties-icon"><i class="bi bi-check"></i></div>
+                                <div>
+                                    <strong>Représentation</strong>
+                                    <p class="text-white small mb-0">Élire des délégués stagiaires pour les formations de plus de 500h</p>
+                                </div>
+                            </div>
+                            
+                            <div class="rights-duties-item">
+                                <div class="rights-duties-icon"><i class="bi bi-check"></i></div>
+                                <div>
+                                    <strong>Rémunération</strong>
+                                    <p class="text-white small mb-0">Percevoir une rémunération selon votre situation et financeur</p>
+                                </div>
+                            </div>
+                            
+                            <div class="rights-duties-item">
+                                <div class="rights-duties-icon"><i class="bi bi-check"></i></div>
+                                <div>
+                                    <strong>Respect et dignité</strong>
+                                    <p class="text-white small mb-0">Être traité avec respect, sans discrimination</p>
+                                </div>
+                            </div>
+                            
+                            <div class="rights-duties-item">
+                                <div class="rights-duties-icon"><i class="bi bi-check"></i></div>
+                                <div>
+                                    <strong>Attestation de formation</strong>
+                                    <p class="text-white small mb-0">Recevoir une attestation à l'issue de la formation</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Devoirs -->
+                    <div class="col-lg-6 mb-4">
+                        <div class="rights-duties-card duties">
+                            <h4 class="rights-duties-title">
+                                <i class="bi bi-list-check"></i>
+                                Vos devoirs
+                            </h4>
+                            
+                            <div class="rights-duties-item">
+                                <div class="rights-duties-icon"><i class="bi bi-exclamation"></i></div>
+                                <div>
+                                    <strong>Assiduité</strong>
+                                    <p class="text-white small mb-0">Être présent et ponctuel à toutes les séances de formation</p>
+                                </div>
+                            </div>
+                            
+                            <div class="rights-duties-item">
+                                <div class="rights-duties-icon"><i class="bi bi-exclamation"></i></div>
+                                <div>
+                                    <strong>Émargement</strong>
+                                    <p class="text-white small mb-0">Signer les feuilles de présence à chaque demi-journée</p>
+                                </div>
+                            </div>
+                            
+                            <div class="rights-duties-item">
+                                <div class="rights-duties-icon"><i class="bi bi-exclamation"></i></div>
+                                <div>
+                                    <strong>Justifier les absences</strong>
+                                    <p class="text-white small mb-0">Fournir un justificatif pour toute absence (sous 48h)</p>
+                                </div>
+                            </div>
+                            
+                            <div class="rights-duties-item">
+                                <div class="rights-duties-icon"><i class="bi bi-exclamation"></i></div>
+                                <div>
+                                    <strong>Respecter le règlement</strong>
+                                    <p class="text-white small mb-0">Se conformer au règlement intérieur du centre</p>
+                                </div>
+                            </div>
+                            
+                            <div class="rights-duties-item">
+                                <div class="rights-duties-icon"><i class="bi bi-exclamation"></i></div>
+                                <div>
+                                    <strong>Comportement approprié</strong>
+                                    <p class="text-white small mb-0">Adopter un comportement respectueux envers tous</p>
+                                </div>
+                            </div>
+                            
+                            <div class="rights-duties-item">
+                                <div class="rights-duties-icon"><i class="bi bi-exclamation"></i></div>
+                                <div>
+                                    <strong>Respect du matériel</strong>
+                                    <p class="text-white small mb-0">Utiliser et entretenir correctement le matériel mis à disposition</p>
+                                </div>
+                            </div>
+                            
+                            <div class="rights-duties-item">
+                                <div class="rights-duties-icon"><i class="bi bi-exclamation"></i></div>
+                                <div>
+                                    <strong>Participation active</strong>
+                                    <p class="text-white small mb-0">S'impliquer dans les activités et évaluations de la formation</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert-custom alert-danger-custom">
+                    <h5><i class="bi bi-exclamation-octagon me-2"></i>Attention aux absences !</h5>
+                    <p class="mb-0">
+                        Les absences non justifiées peuvent entraîner une <strong>suspension de rémunération</strong> 
+                        et, en cas d'absences répétées, une <strong>exclusion de la formation</strong>. <br> 
+                        Toute absence doit être signalée <strong>immédiatement</strong> au centre de formation 
+                        et justifiée par un document officiel sous 48 heures.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Règlement Intérieur Section -->
+        <section id="reglement" class="mb-5 pt-4">
+            <div class="content-card">
+                <h2 class="section-title">
+                    <span class="section-icon"><i class="bi bi-file-text"></i></span>
+                    Le Règlement intérieur
+                </h2>
+
+                <p class="lead mb-4">
+                    Le règlement intérieur définit les règles de fonctionnement du centre. 
+                    Vous devez le <strong>signer</strong> pour attester que vous en avez pris connaissance.
+                </p>
+
+                <div class="accordion accordion-custom" id="reglementAccordion">
+                    <!-- Section 1 -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#regl1">
+                                <i class="bi bi-shield-check me-3"></i>
+                                Hygiène et sécurité
+                            </button>
+                        </h2>
+                        <div id="regl1" class="accordion-collapse collapse show" data-bs-parent="#reglementAccordion">
+                            <div class="accordion-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <h6><i class="bi bi-fire me-2"></i>Consignes incendie</h6>
+                                        <ul>
+                                            <li>Repérez les issues de secours et extincteurs</li>
+                                            <li>En cas d'alarme, évacuez calmement vers le point de rassemblement</li>
+                                            <li>N'utilisez pas les ascenseurs en cas d'évacuation</li>
+                                            <li>Alertez les secours : 18 (pompiers) ou 112</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h6><i class="bi bi-heart-pulse me-2"></i>En cas d'accident</h6>
+                                        <ul>
+                                            <li>Alertez immédiatement un formateur ou responsable</li>
+                                            <li>Ne déplacez pas la victime (sauf danger immédiat)</li>
+                                            <li>Appelez le SAMU : 15</li>
+                                            <li>Un registre des accidents est tenu par le centre</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 2 -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#regl2">
+                                <i class="bi bi-clock me-3"></i>
+                                Horaires et assiduité
+                            </button>
+                        </h2>
+                        <div id="regl2" class="accordion-collapse collapse" data-bs-parent="#reglementAccordion">
+                            <div class="accordion-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <h6><i class="bi bi-calendar-check me-2"></i>Horaires types</h6>
+                                        <table class="table table-custom table-sm">
+                                            <tbody>
+                                                <tr>
+                                                    <td>Matin</td>
+                                                    <td>9h00 - 12h30</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Pause déjeuner</td>
+                                                    <td>12h30 - 13h30</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Après-midi</td>
+                                                    <td>13h30 - 17h00</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Pauses</td>
+                                                    <td>2 x 15 min/jour</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h6><i class="bi bi-exclamation-triangle me-2"></i>Gestion des retards</h6>
+                                        <ul>
+                                            <li>Tout retard doit être signalé</li>
+                                            <li>Les retards répétés peuvent entraîner des sanctions</li>
+                                            <li>Un retard de plus de 15 minutes = absence de la demi-journée</li>
+                                            <li>3 retards = convocation par le responsable</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 3 -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#regl3">
+                                <i class="bi bi-laptop me-3"></i>
+                                Utilisation du matériel informatique
+                            </button>
+                        </h2>
+                        <div id="regl3" class="accordion-collapse collapse" data-bs-parent="#reglementAccordion">
+                            <div class="accordion-body">
+                                <div class="alert-custom alert-info-custom mb-3">
+                                    <strong>Usage strictement pédagogique</strong> - Le matériel informatique 
+                                    (ordinateurs, logiciels, accès internet) est mis à disposition exclusivement 
+                                    pour les besoins de la formation.
+                                </div>
+                                
+                                <h6><i class="bi bi-check-circle me-2 text-success"></i>Autorisé</h6>
+                                <ul>
+                                    <li>Utilisation pour les exercices et projets de formation</li>
+                                    <li>Recherches documentaires liées à la formation</li>
+                                    <li>Accès aux ressources pédagogiques (Discord, plateforme e-learning...)</li>
+                                </ul>
+                                
+                                <h6><i class="bi bi-x-circle me-2 text-danger"></i>Interdit</h6>
+                                <ul>
+                                    <li>Téléchargement de logiciels non autorisés</li>
+                                    <li>Consultation de sites sans rapport avec la formation</li>
+                                    <li>Jeux vidéo et réseaux sociaux personnels</li>
+                                    <li>Installation de programmes sur les postes du centre</li>
+                                    <li>Utilisation de clés USB non autorisées</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 4 -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#regl4">
+                                <i class="bi bi-person-check me-3"></i>
+                                Comportement et discipline
+                            </button>
+                        </h2>
+                        <div id="regl4" class="accordion-collapse collapse" data-bs-parent="#reglementAccordion">
+                            <div class="accordion-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <h6><i class="bi bi-hand-thumbs-up me-2"></i>Comportement attendu</h6>
+                                        <ul>
+                                            <li>Respect mutuel entre stagiaires et formateurs</li>
+                                            <li>Tenue vestimentaire correcte</li>
+                                            <li>Langage approprié</li>
+                                            <li>Participation active aux cours</li>
+                                            <li>Entraide et esprit d'équipe</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h6><i class="bi bi-slash-circle me-2"></i>Interdictions</h6>
+                                        <ul>
+                                            <li>Violence physique ou verbale</li>
+                                            <li>Harcèlement sous toute forme</li>
+                                            <li>Consommation d'alcool ou de stupéfiants</li>
+                                            <li>Tabac dans les locaux (espaces dédiés à l'extérieur)</li>
+                                            <li>Nourriture dans les salles de cours</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 5 -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#regl5">
+                                <i class="bi bi-exclamation-diamond me-3"></i>
+                                Sanctions disciplinaires
+                            </button>
+                        </h2>
+                        <div id="regl5" class="accordion-collapse collapse" data-bs-parent="#reglementAccordion">
+                            <div class="accordion-body">
+                                <p>En cas de manquement au règlement, des sanctions progressives peuvent être appliquées :</p>
+                                
+                                <div class="timeline">
+                                    <div class="timeline-item">
+                                        <h5 class="timeline-title">1. Avertissement oral</h5>
+                                        <p class="mb-0">Rappel à l'ordre par le formateur ou responsable</p>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <h5 class="timeline-title">2. Avertissement écrit</h5>
+                                        <p class="mb-0">Notification formelle consignée dans le dossier</p>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <h5 class="timeline-title">3. Exclusion temporaire</h5>
+                                        <p class="mb-0">Exclusion de 1 à 8 jours selon la gravité</p>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <h5 class="timeline-title">4. Exclusion définitive</h5>
+                                        <p class="mb-0">Exclusion de la formation après commission disciplinaire</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="alert-custom alert-warning-custom mt-3 mb-0">
+                                    <strong><i class="bi bi-info-circle me-2"></i>Procédure contradictoire</strong> : 
+                                    Avant toute sanction, vous serez convoqué pour un entretien et pourrez présenter 
+                                    votre défense. Les amendes sont interdites.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Évaluation Section -->
+        <section id="evaluation" class="mb-5 pt-4">
+            <div class="content-card">
+                <h2 class="section-title">
+                    <span class="section-icon"><i class="bi bi-clipboard-data"></i></span>
+                    Modalités d'évaluation
+                </h2>
+
+                <p class="lead mb-4">
+                    Le livret stagiaire détaille les différentes évaluations qui jalonneront votre parcours 
+                    jusqu'à la certification finale.
+                </p>
+
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="info-box mb-4">
+                            <h4><i class="bi bi-journal-check me-2" style="color: #f857a6;"></i>Évaluations en Cours de Formation (ECF)</h4>
+                            <p>Tout au long de votre formation, vous passerez des <strong>ECF</strong> qui permettent de :</p>
+                            <ul class="mb-0">
+                                <li>Vous situer par rapport aux attendus</li>
+                                <li>Identifier vos points à améliorer</li>
+                                <li>Vous familiariser avec les modalités d'examen</li>
+                                <li>Alimenter le livret ECF présenté au jury final</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="alert-custom alert-success-custom">
+                            <h5><i class="bi bi-award me-2"></i>Certification finale</h5>
+                            <p class="mb-2">L'examen du Titre Professionnel comprend :</p>
+                            <ul class="mb-0">
+                                <li>Présentation du projet : <strong>35 min</strong></li>
+                                <li>Entretien technique : <strong>40 min</strong></li>
+                                <li>Questionnaire professionnel : <strong>30 min</strong></li>
+                                <li>Entretien final (sur le DP) : <strong>15 min</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-6">
+                        <h4 class="mb-3"><i class="bi bi-file-earmark-text me-2" style="color: #f857a6;"></i>Documents à préparer</h4>
+                        
+                        <table class="table table-custom">
+                            <thead>
+                                <tr>
+                                    <th>Document</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="badge bg-primary badge-custom">Dossier Projet</span></td>
+                                    <td>Présentation complète de votre projet de fin de formation (20-30 pages)</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge bg-success badge-custom">Dossier Professionnel</span></td>
+                                    <td>Exemples de pratique professionnelle (1-3 exemples par CCP)</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge bg-warning text-dark badge-custom">Diaporama</span></td>
+                                    <td>Support de présentation orale pour le jury</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge bg-info badge-custom">Livret ECF</span></td>
+                                    <td>Résultats des évaluations passées en formation (rempli par le centre)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        
+                        <div class="alert-custom alert-warning-custom">
+                            <strong><i class="bi bi-calendar-event me-2"></i>Dates clés</strong> : 
+                            Les dates de remise des dossiers et de passage de l'examen vous seront communiquées 
+                            en cours de formation. <br> Respectez scrupuleusement ces échéances !
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contacts Section -->
+        <section id="contacts" class="mb-5 pt-4">
+            <div class="content-card">
+                <h2 class="section-title">
+                    <span class="section-icon"><i class="bi bi-person-lines-fill"></i></span>
+                    Contacts et référents
+                </h2>
+
+                <p class="lead mb-4">
+                    Votre livret stagiaire contient les coordonnées de toutes les personnes ressources. 
+                    N'hésitez pas à les contacter en cas de besoin !
+                </p>
+
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <div class="contact-card">
+                            <div class="contact-icon">
+                                <i class="bi bi-person-workspace"></i>
+                            </div>
+                            <h5 class="contact-title">Responsable Pédagogique</h5>
+                            <p class="text-white small">Questions sur le contenu de la formation, difficultés d'apprentissage, 
+                            organisation des modules</p>
+                            <hr style="border-color: rgba(255,255,255,0.1);">
+                            <small class="text-white">Votre interlocuteur principal pour tout ce qui concerne la pédagogie</small>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-3">
+                        <div class="contact-card">
+                            <div class="contact-icon" style="background: var(--secondary-gradient);">
+                                <i class="bi bi-clipboard-pulse"></i>
+                            </div>
+                            <h5 class="contact-title">Service Administratif</h5>
+                            <p class="text-white small">Dossier de rémunération, attestations, justificatifs d'absence, 
+                            conventions de stage</p>
+                            <hr style="border-color: rgba(255,255,255,0.1);">
+                            <small class="text-white">Pour toutes les questions administratives et financières</small>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-3">
+                        <div class="contact-card">
+                            <div class="contact-icon" style="background: var(--info-gradient);">
+                                <i class="bi bi-universal-access"></i>
+                            </div>
+                            <h5 class="contact-title">Référent Handicap</h5>
+                            <p class="text-white small">Aménagements spécifiques, adaptation du parcours, 
+                            besoins particuliers, accessibilité</p>
+                            <hr style="border-color: rgba(255,255,255,0.1);">
+                            <small class="text-white">Accompagnement personnalisé des personnes en situation de handicap</small>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-3">
+                        <div class="contact-card">
+                            <div class="contact-icon" style="background: var(--warning-gradient);">
+                                <i class="bi bi-briefcase"></i>
+                            </div>
+                            <h5 class="contact-title">Chargé d'Insertion</h5>
+                            <p class="text-white small">Recherche de stage, préparation aux entretiens, 
+                            CV et lettres de motivation, offres d'emploi</p>
+                            <hr style="border-color: rgba(255,255,255,0.1);">
+                            <small class="text-white">Votre allié pour l'insertion professionnelle</small>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-3">
+                        <div class="contact-card">
+                            <div class="contact-icon" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
+                                <i class="bi bi-pc-display"></i>
+                            </div>
+                            <h5 class="contact-title">Support Technique</h5>
+                            <p class="text-white small">Problèmes informatiques, accès aux plateformes, 
+                            matériel défectueux, connexion</p>
+                            <hr style="border-color: rgba(255,255,255,0.1);">
+                            <small class="text-white">En cas de problème technique pendant la formation</small>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-3">
+                        <div class="contact-card">
+                            <div class="contact-icon" style="background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);">
+                                <i class="bi bi-people"></i>
+                            </div>
+                            <h5 class="contact-title">Délégués Stagiaires</h5>
+                            <p class="text-white small">Représentation collective, remontée des problèmes, 
+                            amélioration des conditions de formation</p>
+                            <hr style="border-color: rgba(255,255,255,0.1);">
+                            <small class="text-white">Élus parmi les stagiaires pour vous représenter</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert-custom alert-info-custom mt-3">
+                    <h5><i class="bi bi-telephone me-2"></i>En cas d'urgence</h5>
+                    <p class="mb-0">
+                        <strong>Numéro d'urgence du centre</strong> : Consultez votre livret stagiaire pour le numéro exact.<br>
+                        <strong>SAMU</strong> : 15 | <strong>Pompiers</strong> : 18 | <strong>Urgences européennes</strong> : 112
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Checklist Section -->
+        <section id="checklist" class="mb-5 pt-4">
+            <div class="content-card">
+                <h2 class="section-title">
+                    <span class="section-icon"><i class="bi bi-clipboard-check"></i></span>
+                    Checklist d'entrée en formation
+                </h2>
+
+                <p class="lead mb-4">
+                    Assurez-vous d'avoir accompli toutes ces étapes au début de votre formation.
+                </p>
+
+                <div class="row">
+                    <div class="col-lg-6">
+                        <h5 class="mb-3"><i class="bi bi-file-earmark-text me-2" style="color: #f857a6;"></i>Documents à fournir</h5>
+                        <div id="checklistDocs">
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="check1">
+                                <label class="form-check-label" for="check1">Pièce d'identité (copie)</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="check2">
+                                <label class="form-check-label" for="check2">Carte Vitale ou attestation de droits</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="check3">
+                                <label class="form-check-label" for="check3">RIB pour la rémunération</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="check4">
+                                <label class="form-check-label" for="check4">CV actualisé</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="check5">
+                                <label class="form-check-label" for="check5">Photo d'identité</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="check6">
+                                <label class="form-check-label" for="check6">Justificatif de domicile</label>
+                            </div>
+                        </div>
+
+                        <h5 class="mb-3 mt-4"><i class="bi bi-pen me-2" style="color: #f857a6;"></i>Documents à signer</h5>
+                        <div id="checklistSign">
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="check7">
+                                <label class="form-check-label" for="check7">Règlement intérieur</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="check8">
+                                <label class="form-check-label" for="check8">Contrat de formation</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="check9">
+                                <label class="form-check-label" for="check9">Charte informatique</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="check10">
+                                <label class="form-check-label" for="check10">Droit à l'image (si applicable)</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <h5 class="mb-3"><i class="bi bi-check-circle me-2" style="color: #f857a6;"></i>Actions à réaliser</h5>
+                        <div id="checklistActions">
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="check11">
+                                <label class="form-check-label" for="check11">Lire intégralement le livret stagiaire</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="check12">
+                                <label class="form-check-label" for="check12">Repérer les issues de secours</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="check13">
+                                <label class="form-check-label" for="check13">Créer ses accès aux plateformes (Discord, etc.)</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="check14">
+                                <label class="form-check-label" for="check14">Configurer son environnement de travail</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="check15">
+                                <label class="form-check-label" for="check15">Noter les coordonnées des référents</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="check16">
+                                <label class="form-check-label" for="check16">Comprendre le planning de formation</label>
+                            </div>
+                        </div>
+
+                        <h5 class="mb-3 mt-4"><i class="bi bi-lightbulb me-2" style="color: #f857a6;"></i>Bon à savoir</h5>
+                        <div id="checklistKnow">
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="check17">
+                                <label class="form-check-label" for="check17">Connaître les horaires et pauses</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="check18">
+                                <label class="form-check-label" for="check18">Identifier le point de restauration</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="check19">
+                                <label class="form-check-label" for="check19">Connaître la procédure en cas d'absence</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="check20">
+                                <label class="form-check-label" for="check20">Savoir où trouver les ressources pédagogiques</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 p-4 bg-dark rounded-3 text-center">
+                    <h5 class="mb-3">Progression de votre intégration</h5>
+                    <div class="progress progress-custom" style="height: 25px;">
+                        <div class="progress-bar progress-bar-custom progress-bar-striped progress-bar-animated" 
+                             role="progressbar" style="width: 0%;" id="progressBar">
+                            <span id="progressText">0%</span>
+                        </div>
+                    </div>
+                    <p class="mt-3 mb-0 text-white" id="progressMessage">Cochez les éléments complétés pour suivre votre progression</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ressources Section -->
+        <section id="ressources" class="mb-5">
+            <div class="content-card">
+                <h2 class="section-title">
+                    <span class="section-icon"><i class="bi bi-link-45deg"></i></span>
+                    Pour aller plus loin
+                </h2>
+
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <div class="alert-custom alert-info-custom h-100">
+                            <h5><i class="bi bi-file-pdf me-2"></i>Documents officiels</h5>
+                            <ul class="mb-0">
+                                <li>Code du travail (L.6352-1 et suivants)</li>
+                                <li>REAC DWWM (RNCP37674)</li>
+                                <li>Référentiel de certification</li>
+                            </ul>
+                            <small class="text-white d-block mt-2">Consultables sur legifrance.gouv.fr et francecompetences.fr</small>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="alert-custom alert-success-custom h-100">
+                            <h5><i class="bi bi-book me-2"></i>Autres guides</h5>
+                            <ul class="mb-0">
+                                <li>Guide du Dossier Projet</li>
+                                <li>Guide du Dossier Professionnel</li>
+                                <li>Guide de préparation à l'oral</li>
+                            </ul>
+                            <small class="text-white d-block mt-2">Documents complémentaires pour réussir votre certification</small>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="alert-custom alert-warning-custom h-100">
+                            <h5><i class="bi bi-question-circle me-2"></i>Besoin d'aide ?</h5>
+                            <ul class="mb-0">
+                                <li>Contactez votre formateur</li>
+                                <li>Sollicitez le service administratif</li>
+                                <li>Consultez les FAQ du centre</li>
+                            </ul>
+                            <small class="text-white d-block mt-2">N'hésitez jamais à poser des questions !</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5 class="mb-3"><i class="bi bi-book me-2"></i>Guide du Livret Stagiaire DWWM</h5>
+                    <p class="text-white">
+                        Ce guide a été conçu pour aider les stagiaires à comprendre et utiliser 
+                        leur livret stagiaire tout au long de leur formation DWWM.
+                    </p>
+                </div>
+                <div class="col-md-3">
+                    <h6 class="mb-3">Liens rapides</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#introduction" class="text-white text-decoration-none">Introduction</a></li>
+                        <li><a href="#droits" class="text-white text-decoration-none">Droits & Devoirs</a></li>
+                        <li><a href="#reglement" class="text-white text-decoration-none">Règlement</a></li>
+                        <li><a href="#checklist" class="text-white text-decoration-none">Checklist</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h6 class="mb-3">Référence</h6>
+                    <p class="text-white small">
+                        <strong>TP DWWM - RNCP37674</strong><br>
+                        Niveau 5 (Bac+2)<br>
+                        Ministère du Travail
+                    </p>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: rgba(255,255,255,0.1);">
+            <div class="text-center text-white">
+                <small>© 2025 - MODE 83 - Guide pédagogique pour le TP DWWM</small>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <a href="#" class="back-to-top" id="backToTop">
+        <i class="bi bi-arrow-up"></i>
+    </a>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script>
+        // Back to Top Button
+        const backToTop = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        backToTop.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Checklist Progress
+        const checkboxes = document.querySelectorAll('.form-check-input');
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('progressText');
+        const progressMessage = document.getElementById('progressMessage');
+        const totalChecks = checkboxes.length;
+
+        // Load saved state
+        checkboxes.forEach((checkbox, index) => {
+            const saved = localStorage.getItem(`livret_check_${index}`);
+            if (saved === 'true') {
+                checkbox.checked = true;
+            }
+        });
+
+        function updateProgress() {
+            const checked = document.querySelectorAll('.form-check-input:checked').length;
+            const percentage = Math.round((checked / totalChecks) * 100);
+            
+            progressBar.style.width = percentage + '%';
+            progressText.textContent = percentage + '%';
+            
+            if (percentage === 0) {
+                progressMessage.textContent = 'Cochez les éléments complétés pour suivre votre progression';
+                progressBar.classList.remove('bg-success');
+            } else if (percentage < 50) {
+                progressMessage.textContent = `${checked}/${totalChecks} éléments complétés - Continuez !`;
+                progressBar.classList.remove('bg-success');
+            } else if (percentage < 100) {
+                progressMessage.textContent = `${checked}/${totalChecks} éléments complétés - Presque terminé !`;
+                progressBar.classList.remove('bg-success');
+            } else {
+                progressMessage.textContent = '🎉 Parfait ! Vous êtes prêt(e) pour la formation !';
+                progressBar.classList.add('bg-success');
+            }
+        }
+
+        checkboxes.forEach((checkbox, index) => {
+            checkbox.addEventListener('change', () => {
+                localStorage.setItem(`livret_check_${index}`, checkbox.checked);
+                updateProgress();
+            });
+        });
+
+        // Initial progress update
+        updateProgress();
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const navbarHeight = document.querySelector('.navbar').offsetHeight;
+                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navbarHeight - 20;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Active nav link on scroll
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const navbarHeight = document.querySelector('.navbar').offsetHeight;
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - navbarHeight - 100;
+                if (scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.content-card').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
